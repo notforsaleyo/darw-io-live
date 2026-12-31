@@ -39,7 +39,7 @@ python -m venv .venv
 AI와 MCP는 호스트에서 실행하고, 같은 Tailscale 네트워크의 다른 기기에서 브라우저로 접속할 수 있습니다. 이 기능을 쓰지 않으면 별도 설정이 필요 없습니다.
 
 1. Windows에서는 `%LOCALAPPDATA%\DrawioLive\settings.json`, macOS와 Linux에서는 `~/.config/drawio-live/settings.json`에 아래 설정을 작성합니다. `host`와 `login`은 호스트의 전체 Tailscale DNS 이름과 접속을 허용할 계정으로 바꿉니다.
-2. [Tailscale Serve](https://tailscale.com/docs/features/tailscale-serve)에서 해당 호스트의 HTTPS 루트 경로를 게스트용 `http://127.0.0.1:41875`에 연결합니다. 호스트 전용 포트 `41874`는 공유하지 마세요.
+2. 호스트에서 [Tailscale Serve](https://tailscale.com/docs/features/tailscale-serve)를 설정할 때 HTTPS 루트 경로(`/`)로 들어오는 요청을 **게스트용 편집기 `http://127.0.0.1:41875`로 전달**합니다. `41874`는 호스트의 MCP가 파일을 열고 저장하는 데 사용하는 전용 포트입니다. Tailscale Serve의 전달 대상으로 `41874`를 지정하지 마세요.
 3. 설정을 적용한 뒤 편집기 서버를 시작하고 `open_board`가 반환하는 `guest_url`을 다른 기기에서 엽니다.
 
 ```json
